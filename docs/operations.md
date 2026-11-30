@@ -105,6 +105,39 @@ Replicas share no state. An established stream stays on one replica; distributin
 load may require multiple channels or client/load-balancer support for routing
 new RPCs. Results are not durable, and disconnected jobs cannot be resumed.
 
+## Releasing
+
+One published GitHub Release ships two separate artifacts: the Rust server image
+on GHCR and the Python SDK on PyPI. No local build or registry token is needed.
+
+**Once:** Create a GitHub Actions environment named `pypi` and restrict its
+deployment tags to `v*`. On [PyPI's publishing page](https://pypi.org/manage/account/publishing/),
+add a pending trusted publisher for project `grpc-optimizer-clients`, owner
+`i1mercep`, repository `grpc-optimizer`, workflow `ci.yml`, environment `pypi`.
+If the project already exists, add the same publisher in its settings instead.
+
+**For v0.1.0:** Set `version = "0.1.0"` in both [Cargo.toml](../Cargo.toml)
+and [pyproject.toml](../pyproject.toml) (already set for this release). From the
+clean, pushed commit you want to ship, run:
+
+```sh
+gh release create v0.1.0 --target "$(git rev-parse HEAD)" --generate-notes
+```
+
+Publishing the release, not just pushing the tag, starts [release CI](../.github/workflows/ci.yml).
+It checks the stable tag against both versions, runs the test suites, then builds,
+smoke-tests, and publishes the `amd64` and `arm64` server image. Only after that
+succeeds does it upload the tested wheel and source archive to PyPI. GitHub
+prereleases do not publish to PyPI. If a job fails, fix the cause and rerun
+failed jobs on the same release; a published PyPI file cannot be replaced.
+
+Verify the two artifacts independently:
+
+```sh
+docker buildx imagetools inspect ghcr.io/i1mercep/grpc-optimizer:0.1.0
+python3.14 -m pip install grpc-optimizer-clients==0.1.0  # in a fresh virtual environment
+```
+
 ## Benchmarking
 
 Run the release server in one terminal:

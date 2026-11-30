@@ -36,7 +36,7 @@ Stop it with `docker stop grpc-optimizer`. Pin a release tag in production.
 
 ### From source
 
-Install `just`, Rust 1.99+, a C++17 compiler, CMake, libclang, and `protoc`.
+Install `just`, Rust 1.100+, a C++17 compiler, CMake, libclang, and `protoc`.
 HiGHS builds from bundled sources. On Debian/Ubuntu, the native prerequisites
 are `build-essential cmake libclang-dev protobuf-compiler`.
 
@@ -153,3 +153,5 @@ access to the listener, and enable [OIDC authentication](docs/authentication.md)
 Run `just` to list recipes. Use `just check` for Rust lint and tests,
 `just python-check` for Python formatting, lint, types, and tests, and
 `just python-integration` with a running server to check interoperability.
+
+Maintainers: [publish the server image and Python SDK from one GitHub Release](docs/operations.md#releasing).

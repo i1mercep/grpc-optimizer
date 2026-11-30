@@ -2,8 +2,7 @@ name: Container image
 on:
   push:
     branches: [main]
-  release:
-    types: [published]
+  workflow_call:
   pull_request:
   workflow_dispatch:
 permissions:

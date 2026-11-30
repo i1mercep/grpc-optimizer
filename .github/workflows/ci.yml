@@ -1,5 +1,9 @@
 name: CI
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  release:
+    types: [published]
 permissions:
   contents: read
 jobs:
@@ -7,9 +11,22 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+      - name: Check stable release tag against both packages
+        if: github.event_name == 'release' && !github.event.release.prerelease
+        shell: python
+        run: |
+          import os
+          import tomllib
+          from pathlib import Path
+
+          tag = os.environ["GITHUB_REF_NAME"]
+          for file, section in (("Cargo.toml", "package"), ("pyproject.toml", "project")):
+              version = tomllib.loads(Path(file).read_text())[section]["version"]
+              if tag != f"v{version}":
+                  raise SystemExit(f"{file} declares v{version}, but the release tag is {tag}")
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: '1.99.1'
+          toolchain: '1.100.1'
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
       - name: Native build prerequisites
@@ -46,3 +63,38 @@ jobs:
           uv run --locked python clients/python/smoke_test.py
       - name: Authenticated Python interoperability
         run: cargo test --locked --test auth authenticated_python_interoperability -- --ignored --nocapture
+      - name: Save tested Python distributions
+        if: github.event_name == 'release' && !github.event.release.prerelease
+        uses: actions/upload-artifact@v7
+        with:
+          name: python-dist
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+          if-no-files-found: error
+
+  release-image:
+    if: github.event_name == 'release'
+    needs: checks
+    uses: ./.github/workflows/docker.yml
+    permissions:
+      contents: read
+      packages: write
+
+  release-python:
+    if: github.event_name == 'release' && !github.event.release.prerelease
+    needs: release-image
+    runs-on: ubuntu-24.04
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: python-dist
+          path: dist
+      - uses: astral-sh/setup-uv@v10.3.2
+        with:
+          version: '0.13.3'
+          enable-cache: false
+      - run: uv publish --trusted-publishing always --check-url https://pypi.org/simple

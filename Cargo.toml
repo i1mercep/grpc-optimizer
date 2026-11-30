@@ -1,8 +1,9 @@
 [package]
 name = "grpc-optimizer"
 version = "0.1.0"
+license = "Apache-2.0"
 edition = "2024"
-rust-version = "1.99"
+rust-version = "1.100"
 
 [[bin]]
 name = "grpc-optimizer-server"
@@ -22,7 +23,7 @@ clap = { version = "4", features = ["derive", "env"] }
 faer = { version = "0.24", default-features = false, features = ["std", "sparse-linalg"] }
 futures = "0.3"
 highs = "2.4"
-highs-sys = "=1.15.0"
+highs-sys = "1.16.0"
 http = "1"
 jsonwebtoken = { version = "11", default-features = false, features = ["aws_lc_rs"] }
 prost = "0.14"

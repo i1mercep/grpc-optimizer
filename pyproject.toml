@@ -1,19 +1,20 @@
 [project]
 name = "grpc-optimizer-clients"
 version = "0.1.0"
+license = "Apache-2.0"
 description = "Solve Pyomo linear and convex quadratic models through grpc-optimizer"
 requires-python = ">=3.14,<3.15"
 dependencies = [
     "click>=8.5.0",
-    "grpcio==1.85.1",
+    "grpcio==1.86.0",
     "protobuf==7.36.2",
-    "pyomo==6.10.1",
+    "pyomo==6.11.0",
 ]
 
 [dependency-groups]
 dev = [
     "coverage>=7.17.0",
-    "grpcio-tools==1.85.1",
+    "grpcio-tools==1.86.0",
     "pyrefly",
     "ruff",
     "types-grpcio>=1.85.0.20261028",
