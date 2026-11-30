@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="312" viewBox="0 0 620 312"
+     role="img" aria-labelledby="title description">
+  <title id="title">Feasible production plans</title>
+  <desc id="description">The feasible polygon has corners (0,0), (0,100), (60,40), and (80,0).
+    Profit, 40x + 30y, is greatest at (60,40), where the two resource limits meet.</desc>
+  <rect x="0.5" y="0.5" width="619" height="311" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <g transform="translate(54 260) scale(3 -2)">
+    <path d="M0 0 V100 L60 40 L80 0 Z" fill="#c9eade"/>
+    <path d="M20 0 V110 M40 0 V110 M60 0 V110 M80 0 V110 M100 0 V110
+             M0 20 H100 M0 40 H100 M0 60 H100 M0 80 H100 M0 100 H100"
+          fill="none" stroke="#cbd5e1" vector-effect="non-scaling-stroke"/>
+    <path d="M0 100 L100 0" fill="none" stroke="#176c59" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+    <path d="M25 110 L80 0" fill="none" stroke="#9a4a14" stroke-width="2.5"
+          stroke-dasharray="7 4" vector-effect="non-scaling-stroke"/>
+    <path d="M0 110 V0 H100" fill="none" stroke="#334155" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+  </g>
+  <circle cx="234" cy="180" r="5.5" fill="#172554" stroke="#ffffff" stroke-width="2"/>
+  <g font-family="system-ui, sans-serif" fill="#172554">
+    <g font-size="12" fill="#475569">
+      <g text-anchor="end">
+        <text x="44" y="264">0</text><text x="44" y="224">20</text><text x="44" y="184">40</text>
+        <text x="44" y="144">60</text><text x="44" y="104">80</text><text x="44" y="64">100</text>
+      </g>
+      <g text-anchor="middle">
+        <text x="54" y="279">0</text><text x="114" y="279">20</text><text x="174" y="279">40</text>
+        <text x="234" y="279">60</text><text x="294" y="279">80</text><text x="354" y="279">100</text>
+      </g>
+    </g>
+    <g font-size="14" font-weight="600">
+      <text x="54" y="25">Product y (units)</text>
+      <text x="204" y="301" text-anchor="middle">Product x (units)</text>
+    </g>
+    <g transform="translate(385 55)" font-size="15">
+      <rect x="0" y="0" width="22" height="14" rx="2" fill="#c9eade" stroke="#176c59"/>
+      <text x="33" y="13">Feasible plans</text>
+      <path d="M0 54 H22" stroke="#176c59" stroke-width="2.5"/>
+      <text x="33" y="59" font-weight="600">Machine-hours</text>
+      <text x="33" y="80">x + y &#8804; 100</text>
+      <path d="M0 114 H22" stroke="#9a4a14" stroke-width="2.5" stroke-dasharray="7 4"/>
+      <text x="33" y="119" font-weight="600">Material (kg)</text>
+      <text x="33" y="140">2x + y &#8804; 160</text>
+      <circle cx="11" cy="177" r="5" fill="#172554"/>
+      <text x="33" y="182" font-weight="600">Optimum (60, 40)</text>
+      <text x="33" y="203">Profit = 3600</text>
+    </g>
+  </g>
+</svg>
