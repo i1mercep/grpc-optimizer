@@ -1,18 +1,51 @@
 [project]
 name = "grpc-optimizer-client"
-version = "0.1.2"
-license = "Apache-2.0"
+version = "0.1.3"
 description = "Solve Pyomo linear and convex quadratic models through grpc-optimizer"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Ivan Merčep", email = "i1mercep@gmail.com" }]
+keywords = [
+    "grpc",
+    "highs",
+    "linear-programming",
+    "operations-research",
+    "optimization",
+    "pyomo",
+    "quadratic-programming",
+    "solver",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Framework :: AsyncIO",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
 requires-python = ">=3.14,<3.15"
 dependencies = [
-    "click>=8.5.0",
     "grpcio==1.86.0",
     "protobuf==7.36.2",
     "pyomo==6.11.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/i1mercep/grpc-optimizer"
+Documentation = "https://github.com/i1mercep/grpc-optimizer/blob/main/docs/python.md"
+Repository = "https://github.com/i1mercep/grpc-optimizer"
+Issues = "https://github.com/i1mercep/grpc-optimizer/issues"
+Releases = "https://github.com/i1mercep/grpc-optimizer/releases"
+
 [dependency-groups]
 dev = [
+    "click>=8.5.0",
     "coverage>=7.17.0",
     "grpcio-tools==1.86.0",
     "pyrefly",
