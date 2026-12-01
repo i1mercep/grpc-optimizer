@@ -1,5 +1,5 @@
 [project]
-name = "grpc-optimizer-clients"
+name = "grpc-optimizer-client"
 version = "0.1.0"
 license = "Apache-2.0"
 description = "Solve Pyomo linear and convex quadratic models through grpc-optimizer"

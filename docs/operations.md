@@ -112,7 +112,7 @@ on GHCR and the Python SDK on PyPI. No local build or registry token is needed.
 
 **Once:** Create a GitHub Actions environment named `pypi` and restrict its
 deployment tags to `v*`. On [PyPI's publishing page](https://pypi.org/manage/account/publishing/),
-add a pending trusted publisher for project `grpc-optimizer-clients`, owner
+add a pending trusted publisher for project `grpc-optimizer-client`, owner
 `i1mercep`, repository `grpc-optimizer`, workflow `ci.yml`, environment `pypi`.
 If the project already exists, add the same publisher in its settings instead.
 
@@ -135,7 +135,7 @@ Verify the two artifacts independently:
 
 ```sh
 docker buildx imagetools inspect ghcr.io/i1mercep/grpc-optimizer:0.1.0
-python3.14 -m pip install grpc-optimizer-clients==0.1.0  # in a fresh virtual environment
+python3.14 -m pip install grpc-optimizer-client==0.1.0  # in a fresh virtual environment
 ```
 
 ## Benchmarking
